@@ -3,13 +3,13 @@
 #include "cmsis_os.h"
 #include <string.h>
 
-#define POUR_BOTTLE_MS  3000u  // przycisk pojedynczej butelki
-#define POUR_PERIOD_MS  10u    // co ile zadanie sprawdza czas kroku
+#define POUR_BOTTLE_MS  3000u
+#define POUR_PERIOD_MS  10u
 #define VALVE_COUNT     4
 
 typedef struct
 {
-    uint8_t bottle;   // 1..4
+    uint8_t bottle;
     uint16_t ms;
 } PourStep;
 
@@ -26,16 +26,14 @@ static const PourRecipe recipes[POUR_RECIPE_COUNT] = {
     { "3. Shot",       1, { {4, 2000} } },
 };
 
-// Zmieniane tylko z wylaczonymi przerwaniami - Start/Stop przychodza tez z przerwania UART.
 static PourStep steps[POUR_STEP_MAX];
 static uint8_t stepCount = 0;
 static uint8_t stepIdx = 0;
 static uint8_t recipeIdx = 0;
 static volatile PourKind kind = POUR_IDLE;
-// 0 = przyjete, ale zawor pierwszego kroku otworzy dopiero zadanie.
 static uint8_t started = 0;
 static uint32_t stepStartTick = 0;
-static uint32_t doneMs = 0;     // suma czasow zakonczonych krokow
+static uint32_t doneMs = 0;
 static uint32_t totalMs = 0;
 static uint16_t pourId = 0;
 static uint8_t stopped = 0;
@@ -86,7 +84,6 @@ static uint8_t Begin(PourKind newKind, uint8_t recipe, const PourStep *src, uint
     return 1;
 }
 
-// Czas liczony z HAL_GetTick (1 ms), wiec nie zalezy od tego, jak szybko rysuje sie ekran.
 static void PourTask(void *argument)
 {
     (void)argument;

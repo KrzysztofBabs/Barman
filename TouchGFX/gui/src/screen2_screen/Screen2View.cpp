@@ -1,4 +1,5 @@
 #include <gui/screen2_screen/Screen2View.hpp>
+#include <touchgfx/Color.hpp>
 
 Screen2View::Screen2View() : lastBottleNamesVersion(0)
 {
@@ -9,6 +10,7 @@ void Screen2View::setupScreen()
 {
     Screen2ViewBase::setupScreen();
     updateBottleNames();
+    updateMixerButton();
 }
 
 void Screen2View::tearDownScreen()
@@ -32,10 +34,35 @@ void Screen2View::selectDrink4(){
     Pour_StartBottle(4);
 }
 
+bool Screen2View::mixerOn = false;
+
+void Screen2View::toggleMixer(){
+    mixerOn = !mixerOn;
+    SetMixerState(mixerOn ? 1 : 0);
+    updateMixerButton();
+}
+
+void Screen2View::updateMixerButton()
+{
+    if (mixerOn)
+    {
+        btnMixer.setBoxWithBorderColors(touchgfx::Color::getColorFromRGB(0, 153, 0),
+                                        touchgfx::Color::getColorFromRGB(0, 204, 0),
+                                        touchgfx::Color::getColorFromRGB(0, 102, 0),
+                                        touchgfx::Color::getColorFromRGB(51, 153, 51));
+    }
+    else
+    {
+        btnMixer.setBoxWithBorderColors(touchgfx::Color::getColorFromRGB(0, 102, 153),
+                                        touchgfx::Color::getColorFromRGB(0, 153, 204),
+                                        touchgfx::Color::getColorFromRGB(0, 51, 102),
+                                        touchgfx::Color::getColorFromRGB(51, 102, 153));
+    }
+    btnMixer.invalidate();
+}
+
 void Screen2View::updateBottleNames()
 {
-    // Wersje zapamietujemy przed kopiowaniem - gdy nazwa zmieni sie w trakcie,
-    // w nastepnym ticku odswiezymy jeszcze raz.
     lastBottleNamesVersion = GetBottleNamesVersion();
 
     Unicode::strncpy(BottleName1Buffer, GetBottleName(1), BOTTLENAME1_SIZE);

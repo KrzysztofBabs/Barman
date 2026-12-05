@@ -27,7 +27,6 @@ public:
 
     virtual ~PourScreenPresenter() {}
 
-    // Widok skonczyl pokazywac "Gotowe!" - wracamy na poprzedni ekran.
     void pourScreenDone();
 
     virtual void UpdateWeight(int32_t weight);

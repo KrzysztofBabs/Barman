@@ -9,10 +9,9 @@ extern "C"{
     const char *GetBottleName(uint8_t bottle_id);
     uint16_t GetBottleVolume(uint8_t bottle_id);
     uint8_t GetBottleNamesVersion(void);
+    void SetMixerState(uint8_t state);
 }
 
-// Ekran tylko zleca nalewanie modulowi pour (Core/Src/pour.c) - czas i zawory
-// sa tam, wiec nalewanie nie przerywa sie po zmianie ekranu.
 class Screen2View : public Screen2ViewBase
 {
 public:
@@ -26,13 +25,17 @@ public:
     virtual void selectDrink3();
     virtual void selectDrink4();
 
+    virtual void toggleMixer();
+
     virtual void handleTickEvent();
 
 protected:
 
     uint8_t lastBottleNamesVersion;
+    static bool mixerOn;
 
     void updateBottleNames();
+    void updateMixerButton();
 };
 
 #endif // SCREEN2VIEW_HPP

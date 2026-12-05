@@ -23,12 +23,10 @@ public:
     }
     void setValve(bool state);
 
-    // Wolane z activate() presenterow - Model musi wiedziec, dokad wrocic po nalewaniu.
     void setActiveScreen(ScreenId screen)
     {
         activeScreen = screen;
     }
-    // Koniec nalewania - powrot na ekran, z ktorego weszlismy na PourScreen.
     void leavePourScreen();
 
     void tick();

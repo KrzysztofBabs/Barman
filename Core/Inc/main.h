@@ -55,8 +55,10 @@ void Error_Handler(void);
 
 /* USER CODE BEGIN EFP */
 void SetValveState(uint8_t valve_id, uint8_t state);
+void Mixer_Init(void);
+void SetMixerState(uint8_t state);
+void SetMixerDirection(uint8_t dir);
 
-// Nazwa napoju w butelce 1..4 ustawiona z aplikacji ("$SET,n,Nazwa").
 const char *GetBottleName(uint8_t bottle_id);
 
 /* USER CODE END EFP */

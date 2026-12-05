@@ -19,8 +19,6 @@ public:
         FrontendApplicationBase::handleTickEvent();
     }
 
-    // Designer nie generuje przejscia na PourScreen (zadna interakcja do niego
-    // nie prowadzi) - wlacza go Model, gdy zaczyna sie nalewanie.
     void gotoPourScreen();
 
 private:

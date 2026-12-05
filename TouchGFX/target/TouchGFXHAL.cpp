@@ -37,12 +37,9 @@ namespace
 LOCATION_PRAGMA_NOLOAD("TouchGFX_Framebuffer")
 uint32_t animationBuffer[(480 * 272 * 2 + 3) / 4] LOCATION_ATTRIBUTE_NOLOAD("TouchGFX_Framebuffer");
 
-// Obrocone o 180 stopni kopie obu framebufferow TouchGFX - te pokazuje LTDC.
 LOCATION_PRAGMA_NOLOAD("TouchGFX_Framebuffer")
 uint32_t rotatedFrameBuf[2][(480 * 272 * 2 + 3) / 4] LOCATION_ATTRIBUTE_NOLOAD("TouchGFX_Framebuffer");
 
-// Kopiuje obszar area z src do dst, obracajac o 180 stopni. Kopiuje po dwa
-// piksele (32 bity), dlatego krawedzie w poziomie sa wyrownane do parzystych x.
 void rotate180(const uint16_t* src, uint16_t* dst, Rect area)
 {
     const int16_t width = HAL::DISPLAY_WIDTH;
@@ -102,7 +99,6 @@ void TouchGFXHAL::endFrame()
 {
     if (!dirtyArea.isEmpty())
     {
-        // DMA2D moze jeszcze konczyc rysowanie - czekamy, zanim zaczniemy kopiowac.
         dma.flush();
 
         Rect area = dirtyArea;
@@ -127,7 +123,6 @@ void TouchGFXHAL::endFrame()
  */
 uint16_t* TouchGFXHAL::getTFTFrameBuffer() const
 {
-    // LTDC pokazuje obrocona kopie, a TouchGFX musi dostac swoj wlasny bufor.
     if (tftFrameBuffer)
     {
         return tftFrameBuffer;

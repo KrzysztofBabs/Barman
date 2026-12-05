@@ -13,6 +13,9 @@
       </Text>
     </TextGroup>
     <TextGroup Id="Unsorted">
+      <Text Id="__SingleUse_TY4B" Alignment="Center" TypographyId="Default">
+        <Translation Language="GB">mieszadlo</Translation>
+      </Text>
       <Text Id="__SingleUse_6CI8" Alignment="Center" TypographyId="Default">
         <Translation Language="GB">&lt;value&gt; ml</Translation>
       </Text>

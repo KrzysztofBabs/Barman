@@ -158,18 +158,12 @@ protected:
      */
     virtual void setTFTFrameBuffer(uint16_t* adr);
 
-    // Po narysowaniu klatki kopiuje zmieniony obszar, obrocony o 180 stopni,
-    // do bufora, ktory faktycznie pokazuje LTDC.
     virtual void endFrame();
 
 private:
     uint16_t* rotatedBufferFor(const uint16_t* frameBuffer) const;
 
-    // Bufor, ktory TouchGFX uwaza za wyswietlany. LTDC pokazuje jego obrocona kopie.
     uint16_t* tftFrameBuffer;
-    // Obszar narysowany w biezacej klatce i w poprzedniej narysowanej klatce.
-    // Poprzedni jest potrzebny, bo przy podwojnym buforowaniu TouchGFX
-    // dokopiowuje go do bufora, w ktorym rysuje.
     touchgfx::Rect dirtyArea;
     touchgfx::Rect previousDirtyArea;
 };

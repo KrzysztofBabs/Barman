@@ -5,8 +5,6 @@
 #include <gui/pourscreen_screen/PourScreenPresenter.hpp>
 #include "pour.h"
 
-// Pokazuje, co leci teraz (stan z modulu pour), a po koncu przez chwile
-// "Gotowe!" / "Zatrzymano" i wraca na poprzedni ekran.
 class PourScreenView : public PourScreenViewBase
 {
 public:
@@ -22,7 +20,7 @@ protected:
     void showFinished(bool stopped);
 
     bool pouring;
-    uint16_t finishTicks;   // > 0 = ile tickow zostalo do powrotu na poprzedni ekran
+    uint16_t finishTicks;
 };
 
 #endif // POURSCREENVIEW_HPP

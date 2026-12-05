@@ -2,7 +2,6 @@
 
 extern "C" const char *GetBottleName(uint8_t bottle_id);
 
-// Ile "Gotowe!" wisi na ekranie przed powrotem (60 tickow = 1 s).
 static const uint16_t FINISH_TICKS = 120;
 
 PourScreenView::PourScreenView() : pouring(false), finishTicks(0)
@@ -14,8 +13,6 @@ void PourScreenView::setupScreen()
 {
     PourScreenViewBase::setupScreen();
 
-    // Gdy nalewanie skonczylo sie juz w trakcie przejscia na ten ekran,
-    // pierwszy tick od razu pokaze "Gotowe!".
     pouring = true;
     finishTicks = 0;
     handleTickEvent();
@@ -40,7 +37,6 @@ void PourScreenView::handleTickEvent()
 
     if (state.kind != POUR_IDLE)
     {
-        // Nowe nalewanie w trakcie "Gotowe!" - zostajemy na ekranie.
         pouring = true;
         finishTicks = 0;
         showPouring(state);
@@ -96,7 +92,6 @@ void PourScreenView::showPouring(const PourState& state)
     int percent = (state.totalMs > 0) ? (int)(state.elapsedMs * 100u / state.totalMs) : 0;
     progressBar.setValue(percent);
 
-    // Pozostaly czas w dziesiatych sekundy, zaokraglony w gore.
     uint32_t tenths = (state.totalMs - state.elapsedMs + 99u) / 100u;
     Unicode::snprintf(timeTextBuffer, TIMETEXT_SIZE, "%d,%d s", (int)(tenths / 10u), (int)(tenths % 10u));
     timeText.invalidate();
