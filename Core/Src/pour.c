@@ -3,7 +3,7 @@
 #include "cmsis_os.h"
 #include <string.h>
 
-#define POUR_BOTTLE_MS  3000u
+#define POUR_BOTTLE_MS  20000u
 #define POUR_PERIOD_MS  10u
 #define VALVE_COUNT     4
 
@@ -128,7 +128,12 @@ void Pour_Init(void)
 
 uint8_t Pour_StartBottle(uint8_t bottle)
 {
-    PourStep step = { bottle, POUR_BOTTLE_MS };
+    return Pour_StartBottleMs(bottle, POUR_BOTTLE_MS);
+}
+
+uint8_t Pour_StartBottleMs(uint8_t bottle, uint16_t ms)
+{
+    PourStep step = { bottle, ms };
     return Begin(POUR_BOTTLE, 0, &step, 1);
 }
 

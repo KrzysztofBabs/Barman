@@ -82,9 +82,6 @@
       <Text Id="__SingleUse_DZ4A" Alignment="Center" TypographyId="Default">
         <Translation Language="GB">menu</Translation>
       </Text>
-      <Text Id="__SingleUse_D1XX" Alignment="Left" TypographyId="Default">
-        <Translation Language="GB">&lt;value&gt;    g</Translation>
-      </Text>
     </TextGroup>
   </Texts>
   <Typographies>

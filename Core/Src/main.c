@@ -294,6 +294,7 @@ MX_USART6_UART_Init();
 
   /* USER CODE BEGIN RTOS_THREADS */
   Pour_Init();
+  Mixer_TaskInit();
   /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */
@@ -725,7 +726,7 @@ void SetValveState(uint8_t valve_id, uint8_t state){
   }
 }
 
-#define MIXER_STEP_FREQ_HZ  1600u
+#define MIXER_STEP_FREQ_HZ  2400u
 
 void Mixer_Init(void){
   __HAL_RCC_GPIOB_CLK_ENABLE();
@@ -761,6 +762,64 @@ void SetMixerState(uint8_t state){
 
 void SetMixerDirection(uint8_t dir){
   HAL_GPIO_WritePin(GPIOB, GPIO_PIN_15, dir ? GPIO_PIN_SET : GPIO_PIN_RESET);
+}
+
+#define MIXER_DIR_DOWN      1u
+#define MIXER_DIR_UP        0u
+#define MIXER_MOVE_MS       5000u
+#define MIXER_POUR_BOTTLE   1u
+#define MIXER_POUR_MS       5000u
+#define MIXER_START_FLAG    0x01u
+
+static osThreadId_t mixerTaskHandle;
+static const osThreadAttr_t mixerTask_attributes = {
+  .name = "mixerTask",
+  .stack_size = 256 * 4,
+  .priority = (osPriority_t) osPriorityNormal,
+};
+static volatile uint8_t mixerBusy = 0;
+
+static void MixerMove(uint8_t dir){
+  SetMixerDirection(dir);
+  osDelay(1);
+  SetMixerState(1);
+  osDelay(MIXER_MOVE_MS);
+  SetMixerState(0);
+}
+
+static void MixerTask(void *argument){
+  (void)argument;
+  for(;;){
+    osThreadFlagsWait(MIXER_START_FLAG, osFlagsWaitAny, osWaitForever);
+
+    MixerMove(MIXER_DIR_DOWN);
+
+    if (Pour_StartBottleMs(MIXER_POUR_BOTTLE, MIXER_POUR_MS)){
+      while (Pour_IsBusy()){
+        osDelay(10);
+      }
+    }
+
+    MixerMove(MIXER_DIR_UP);
+    mixerBusy = 0;
+  }
+}
+
+void Mixer_TaskInit(void){
+  mixerTaskHandle = osThreadNew(MixerTask, NULL, &mixerTask_attributes);
+}
+
+uint8_t Mixer_StartSequence(void){
+  if (mixerBusy){
+    return 0;
+  }
+  mixerBusy = 1;
+  osThreadFlagsSet(mixerTaskHandle, MIXER_START_FLAG);
+  return 1;
+}
+
+uint8_t Mixer_IsBusy(void){
+  return mixerBusy;
 }
 
 void GetManufacturerId (uint8_t *manufacturer_id)

@@ -58,6 +58,9 @@ void SetValveState(uint8_t valve_id, uint8_t state);
 void Mixer_Init(void);
 void SetMixerState(uint8_t state);
 void SetMixerDirection(uint8_t dir);
+void Mixer_TaskInit(void);
+uint8_t Mixer_StartSequence(void);
+uint8_t Mixer_IsBusy(void);
 
 const char *GetBottleName(uint8_t bottle_id);
 

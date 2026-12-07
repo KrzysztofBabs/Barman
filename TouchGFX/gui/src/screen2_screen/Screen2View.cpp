@@ -1,7 +1,7 @@
 #include <gui/screen2_screen/Screen2View.hpp>
 #include <touchgfx/Color.hpp>
 
-Screen2View::Screen2View() : lastBottleNamesVersion(0)
+Screen2View::Screen2View() : lastBottleNamesVersion(0), lastMixerBusy(false)
 {
 
 }
@@ -34,17 +34,15 @@ void Screen2View::selectDrink4(){
     Pour_StartBottle(4);
 }
 
-bool Screen2View::mixerOn = false;
-
 void Screen2View::toggleMixer(){
-    mixerOn = !mixerOn;
-    SetMixerState(mixerOn ? 1 : 0);
+    Mixer_StartSequence();
     updateMixerButton();
 }
 
 void Screen2View::updateMixerButton()
 {
-    if (mixerOn)
+    lastMixerBusy = Mixer_IsBusy() != 0;
+    if (lastMixerBusy)
     {
         btnMixer.setBoxWithBorderColors(touchgfx::Color::getColorFromRGB(0, 153, 0),
                                         touchgfx::Color::getColorFromRGB(0, 204, 0),
@@ -100,5 +98,10 @@ void Screen2View::handleTickEvent(){
     if (GetBottleNamesVersion() != lastBottleNamesVersion)
     {
         updateBottleNames();
+    }
+
+    if ((Mixer_IsBusy() != 0) != lastMixerBusy)
+    {
+        updateMixerButton();
     }
 }

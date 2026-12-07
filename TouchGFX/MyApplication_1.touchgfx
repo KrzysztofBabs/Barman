@@ -16,19 +16,6 @@
             }
           },
           {
-            "Type": "TextArea",
-            "Name": "textArea1",
-            "Y": 88,
-            "Width": 122,
-            "Height": 61,
-            "TextId": "__SingleUse_D1XX",
-            "TextRotation": "0",
-            "Wildcard1": {
-              "UseBuffer": true,
-              "BufferSize": 10
-            }
-          },
-          {
             "Type": "FlexButton",
             "Name": "goToMenu",
             "Width": 92,

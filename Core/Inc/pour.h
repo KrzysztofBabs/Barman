@@ -34,6 +34,7 @@ typedef struct
 void Pour_Init(void);
 
 uint8_t Pour_StartBottle(uint8_t bottle);
+uint8_t Pour_StartBottleMs(uint8_t bottle, uint16_t ms);
 uint8_t Pour_StartRecipe(uint8_t recipe);
 uint8_t Pour_StartMix(const uint8_t *bottles, const uint16_t *times, uint8_t count);
 

@@ -9,7 +9,8 @@ extern "C"{
     const char *GetBottleName(uint8_t bottle_id);
     uint16_t GetBottleVolume(uint8_t bottle_id);
     uint8_t GetBottleNamesVersion(void);
-    void SetMixerState(uint8_t state);
+    uint8_t Mixer_StartSequence(void);
+    uint8_t Mixer_IsBusy(void);
 }
 
 class Screen2View : public Screen2ViewBase
@@ -32,7 +33,7 @@ public:
 protected:
 
     uint8_t lastBottleNamesVersion;
-    static bool mixerOn;
+    bool lastMixerBusy;
 
     void updateBottleNames();
     void updateMixerButton();
