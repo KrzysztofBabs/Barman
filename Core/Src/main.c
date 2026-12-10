@@ -45,7 +45,7 @@
 #define BOTTLE_NAME_MAX   16
 #define BLE_LINE_MAX      40
 #define BLE_TX_MAX        128
-#define BOTTLE_VOLUME_MAX 9999
+#define BOTTLE_VOLUME_MAX 2000
 
 #define MIX_TIME_MAX      300
 
